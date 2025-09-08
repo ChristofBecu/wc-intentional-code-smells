@@ -27,10 +27,10 @@ namespace CleanCodeExerciseCSharp
     class Program
     {
         // Global variables because they're convenient
-        public static int a = 0; // counter for something
-        public static int b = 0; // another counter
-        public static int c = 0; // bytes maybe?
-        public static int d = 0; // who knows what this is
+        public static int totalWords = 0;
+        public static int totalLines = 0;
+        public static int totalBytes = 0;
+        public static int totalCharacters = 0;
         public static string file_name = ""; // the file
         public static bool flag1 = false; // some flag
         public static bool flag2 = true; // another flag  
@@ -155,10 +155,10 @@ namespace CleanCodeExerciseCSharp
             try
             {
                 // Reset counters
-                a = 0;
-                b = 0;
-                c = 0;
-                d = 0;
+                totalWords = 0;
+                totalLines = 0;
+                totalBytes = 0;
+                totalCharacters = 0;
                 
                 // Get file content
                 string content = "";
@@ -188,67 +188,67 @@ namespace CleanCodeExerciseCSharp
                 // Process based on mode
                 if (mode == 1) // byte count
                 {
-                    c = Encoding.UTF8.GetBytes(content).Length;
-                    Console.WriteLine($"{c,8} {fileName ?? ""}".TrimEnd());
+                    totalBytes = Encoding.UTF8.GetBytes(content).Length;
+                    Console.WriteLine($"{totalBytes,8} {fileName ?? ""}".TrimEnd());
                 }
                 else if (mode == 2) // line count
                 {
                     if (content.Length == 0)
                     {
-                        b = 0;
+                        totalLines = 0;
                     }
                     else
                     {
-                        b = content.Split('\n').Length;
+                        totalLines = content.Split('\n').Length;
                         if (!content.EndsWith("\n"))
                         {
-                            b--;
+                            totalLines--;
                         }
                     }
-                    Console.WriteLine($"{b,8} {fileName ?? ""}".TrimEnd());
+                    Console.WriteLine($"{totalLines,8} {fileName ?? ""}".TrimEnd());
                 }
                 else if (mode == 3) // word count
                 {
                     if (content.Length == 0)
                     {
-                        a = 0;
+                        totalWords = 0;
                     }
                     else
                     {
                         // Count words in the most inefficient way possible
                         var words = content.Split(new char[] { ' ', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
-                        a = words.Length;
+                        totalWords = words.Length;
                     }
-                    Console.WriteLine($"{a,8} {fileName ?? ""}".TrimEnd());
+                    Console.WriteLine($"{totalWords,8} {fileName ?? ""}".TrimEnd());
                 }
                 else if (mode == 4) // character count
                 {
-                    d = content.Length;
-                    Console.WriteLine($"{d,8} {fileName ?? ""}".TrimEnd());
+                    totalCharacters = content.Length;
+                    Console.WriteLine($"{totalCharacters,8} {fileName ?? ""}".TrimEnd());
                 }
                 else if (mode == 5) // default mode
                 {
                     // Count everything
                     if (content.Length == 0)
                     {
-                        b = 0;
-                        a = 0;
+                        totalLines = 0;
+                        totalWords = 0;
                     }
                     else
                     {
-                        b = content.Split('\n').Length;
+                        totalLines = content.Split('\n').Length;
                         if (!content.EndsWith("\n"))
                         {
-                            b--;
+                            totalLines--;
                         }
                         
                         var words = content.Split(new char[] { ' ', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
-                        a = words.Length;
+                        totalWords = words.Length;
                     }
                     
-                    c = Encoding.UTF8.GetBytes(content).Length;
+                    totalBytes = Encoding.UTF8.GetBytes(content).Length;
                     
-                    Console.WriteLine($"{b,8} {a,8} {c,8} {fileName ?? ""}".TrimEnd());
+                    Console.WriteLine($"{totalLines,8} {totalWords,8} {totalBytes,8} {fileName ?? ""}".TrimEnd());
                 }
                 else
                 {
@@ -257,7 +257,7 @@ namespace CleanCodeExerciseCSharp
                 }
                 
                 // Store results in global state for no reason
-                GlobalState.LastResult = new Result { a = a, b = b, c = c, d = d };
+                GlobalState.LastResult = new Result { a = totalWords, b = totalLines, c = totalBytes, d = totalCharacters };
                 GlobalState.LastFileName = fileName;
                 GlobalState.LastMode = mode;
                 
@@ -335,7 +335,7 @@ namespace CleanCodeExerciseCSharp
         public static void Debug()
         {
             Console.WriteLine("Debug info:");
-            Console.WriteLine($"a={a}, b={b}, c={c}, d={d}");
+            Console.WriteLine($"words={totalWords}, lines={totalLines}, bytes={totalBytes}, characters={totalCharacters}");
             Console.WriteLine($"flag1={flag1}, flag2={flag2}, flag3={flag3}");
             Console.WriteLine($"file_name={file_name}");
             Console.WriteLine($"temp={temp}, data={data}");
